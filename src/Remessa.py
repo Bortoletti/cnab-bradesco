@@ -31,6 +31,9 @@ def getRegua():
   retorno = f"{retorno}12345678901234567890123456789012345678901234567890"
   return retorno.upper()
 
+class Transacao:
+  def __init__(self )
+
 
 
 class Remessa:
@@ -41,6 +44,11 @@ class Remessa:
     self.dtArquivo = 'DDMMAA'
     self.sequencial = 1
     self.registro = 0
+    self.agencia_nr = 1234
+    self.agencia_dv = 0
+    self.conta_razao = 0
+    self.conta_corrente = 0
+
     self.details = []
 
 
@@ -77,12 +85,11 @@ class Remessa:
 
     #retorno = f"{retorno}\n{getRegua()}"
 
-    linhas = 100
     for item in self.details:
-      linhas += 1
-      retorno = f"{retorno}\n{getCampoNumerico(4,str(linhas))}{item}"
-      retorno = f"{retorno}{getCampo(40,"NOME SACADO")}"
-      retorno = f"{retorno}{getCampo(5,"999999999999")}"
+      retorno = retorno + getCampoNumerico( 5, self.agencia_nr )
+      retorno = retorno + getCampoNumerico( 1, self.agencia_dv )
+      retorno = retorno + getCampoNumerico( 5, self.conta_razao )
+
       retorno = retorno + self.getRegistro()
     
     #------------------------    TRAILLER   -----------------------

@@ -1,4 +1,3 @@
-
 def getCampo(  tamanho, valor ):
   filler = " " * 400
   retorno = f"{valor}{filler}"
@@ -31,11 +30,16 @@ def getRegua():
   retorno = f"{retorno}12345678901234567890123456789012345678901234567890"
   return retorno.upper()
 
-class Transacao:
-  def __init__(self )
-
-
-
+#====================================================================================
+#             CLASSE REGISTRO TIPO 1
+#====================================================================================
+class Registro:
+  def __init__(self):
+    self.dt_vencto = ''
+    self.valor = 0
+#====================================================================================
+#             CLASSE REMESSA
+#====================================================================================
 class Remessa:
   def __init__(self):
 
@@ -56,8 +60,8 @@ class Remessa:
     self.registro += 1
     return getCampoNumerico( 6 , self.registro )
 
-  def addDetail( self, params ):
-    self.details.append(f"{params}")
+  def addDetail( self, params : Registro ):
+    self.details.append( params )
 
   # str
   #--------------------------------------------------------------
@@ -86,10 +90,14 @@ class Remessa:
     #retorno = f"{retorno}\n{getRegua()}"
 
     for item in self.details:
-      retorno = retorno + getCampoNumerico( 5, self.agencia_nr )
+      retorno = retorno + "\n"+ getCampoNumerico( 5, self.agencia_nr )
       retorno = retorno + getCampoNumerico( 1, self.agencia_dv )
       retorno = retorno + getCampoNumerico( 5, self.conta_razao )
 
+      retorno = retorno + getCampo( 8, item.dt_vencto )
+      retorno = retorno + getCampoNumerico( 13, item.valor )
+
+      retorno = retorno + getCampo( 300, '' )
       retorno = retorno + self.getRegistro()
     
     #------------------------    TRAILLER   -----------------------
@@ -98,10 +106,3 @@ class Remessa:
     trailer = trailer + self.getRegistro() # filler
     retorno = f"{retorno}\n{trailer}"
     return retorno
-
-
-remessa = Remessa()
-remessa.addDetail('linha xxx')
-remessa.addDetail('linha 2')
-remessa.addDetail('linha 3')
-print( remessa )

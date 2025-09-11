@@ -1,0 +1,4 @@
+{
+  "logPath":"/home/luis/usr/py/cnab-bradesco/logs"
+  ,"connectionSQL":"host=54.166.36.26 port=5432 dbname=erp_delta user=delta password=Delta!2022#01"
+}
